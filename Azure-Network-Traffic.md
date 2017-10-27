@@ -14,6 +14,9 @@
       * Service (Storage, SQL, etc)
 
 # Client in virtual network subnet
-* Private IP in same virtual network subnet
+* Private IP in same virtual network, same subnet
+* Private IP in same virtual network, different subnet
+* Private IP in different virtual network, same region
+* Private IP in different virtual network, different region
 * Public IP of Service (Storage, SQL, etc)
 * Virtual Network Service Endpoint of Service (Storage, SQL, etc)
