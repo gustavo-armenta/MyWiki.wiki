@@ -12,3 +12,8 @@
   * Public Peering
     * Virtual Network Service Endpoint
       * Service (Storage, SQL, etc)
+
+# Client in virtual network subnet
+* Private IP in same virtual network subnet
+* Public IP of Service (Storage, SQL, etc)
+* Virtual Network Service Endpoint of Service (Storage, SQL, etc)
