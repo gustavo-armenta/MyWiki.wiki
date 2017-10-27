@@ -18,5 +18,6 @@
 * Private IP in same virtual network, different subnet
 * Private IP in different virtual network, same region
 * Private IP in different virtual network, different region
+* Private IP in different subscription, different virtual network
 * Public IP of Service (Storage, SQL, etc)
 * Virtual Network Service Endpoint of Service (Storage, SQL, etc)
