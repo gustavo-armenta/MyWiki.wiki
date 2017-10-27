@@ -9,5 +9,6 @@
     * Private IP
       * Load Balancer
       * Virtual Machine
-    * Service Endpoint
+  * Public Peering
+    * Virtual Network Service Endpoint
       * Service (Storage, SQL, etc)
