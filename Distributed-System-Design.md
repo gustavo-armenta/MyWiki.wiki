@@ -1,0 +1,20 @@
+### CAP Theorem
+At most only 2 of 3 properties are possible in a Distributed System
+* Consistency: every read receives the most recent write
+* Availability: every read receives a non-error response 
+* Partition Tolerance: system continues to operate despite message drops and communication failures between nodes
+
+Real-world applications restricted by CAP Theorem
+* Consistency, Partition Tolerance: BigTable, HBase
+* Availability, Partition Tolerance: Dynamo, Cassandra
+
+Consistency Quorum
+* Write Quorum happens when a write is successful in N/2+1 nodes.
+* Read Quorum happens when a read is successful in N/2 nodes ensuring you hit at least one server with latest write quorum.
+
+### Election Algorithm
+Many distributed systems usually have one process to act as coordinator. If the coordinator crashes then an election takes place to identify the new coordinator
+1. P sends an election message to all higher numbered processes
+2. If no one responds then P becomes coordinator
+3. If a higher number process answers, it takes over the election process
+
