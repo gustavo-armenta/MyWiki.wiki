@@ -18,3 +18,11 @@ Many distributed systems usually have one process to act as coordinator. If the 
 2. If no one responds then P becomes coordinator
 3. If a higher number process answers, it takes over the election process
 
+### Byzantine Failures
+Disk crashes, network congestion, Operating System patching, corrupted system. To handle k failures, the system needs 2k+1 nodes so the system can respond with k+1 successful replies.
+
+### Checkpoints
+Every node creates a snapshot from time to time. To recover we need to construct a consistent global state from local states
+
+### Gossip Protocol
+It handles joining and removing servers
