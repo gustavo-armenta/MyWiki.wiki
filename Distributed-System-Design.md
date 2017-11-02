@@ -13,6 +13,9 @@ Consistency Quorum
 * Write Quorum happens when a write is successful in N/2+1 nodes.
 * Read Quorum happens when a read is successful in N/2 nodes ensuring you hit at least one server with latest write quorum.
 
+Two-Phase Commit
+* It is used by RDBMS (master/slave)
+
 ### Election Algorithm
 Many distributed systems usually have one process to act as coordinator. If the coordinator crashes then an election takes place to identify the new coordinator
 1. P sends an election message to all higher numbered processes
@@ -27,3 +30,8 @@ Every node creates a snapshot from time to time. To recover we need to construct
 
 ### Gossip Protocol
 It handles joining and removing servers
+
+### Network delay
+* A distance of 1000 miles adds a minimum network delay of 10 ms constrained by speed of light
+* The longest distance between 2 cities in the world is around 12,500 miles
+* San Francisco to Moscow is 6,000 miles
