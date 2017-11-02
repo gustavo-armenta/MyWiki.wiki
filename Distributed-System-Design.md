@@ -5,8 +5,9 @@ At most only 2 of 3 properties are possible in a Distributed System
 * Partition Tolerance: system continues to operate despite message drops and communication failures between nodes
 
 Real-world applications restricted by CAP Theorem
-* Consistency, Partition Tolerance: BigTable, HBase
-* Availability, Partition Tolerance: Dynamo, Cassandra
+* Consistency, Partition Tolerance: BigTable, HBase, MongoDB, Paxos protocol
+* Availability, Partition Tolerance: Dynamo, Cassandra, Voldemort, CouchDB
+* Consistency, Availability: RDBMS (master/slave), HDFS
 
 Consistency Quorum
 * Write Quorum happens when a write is successful in N/2+1 nodes.
