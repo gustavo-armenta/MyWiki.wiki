@@ -41,4 +41,4 @@ DHTs characteristically emphasize the following properties:
 * Autonomy and decentralization: the nodes collectively form the system without any central coordination.
 * Fault tolerance: the system should be reliable (in some sense) even with nodes continuously joining, leaving, and failing.
 * Scalability: the system should function efficiently even with thousands or millions of nodes.
-* An overlay network is used where each node knows only about a minimum number of neighbor nodes to perform searches
+* An overlay network is used where each node knows only about a minimum number of neighbor nodes to perform searches in O(logN) where N is number of nodes.
