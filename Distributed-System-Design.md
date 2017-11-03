@@ -42,3 +42,6 @@ DHTs characteristically emphasize the following properties:
 * Fault tolerance: the system should be reliable (in some sense) even with nodes continuously joining, leaving, and failing.
 * Scalability: the system should function efficiently even with thousands or millions of nodes.
 * An overlay network is used where each node knows only about a minimum number of neighbor nodes to perform searches in O(logN) where N is number of nodes.
+
+### Merkle Tree
+For large data replication, slice in data chunks, and then create a hash of every chunk. Hashes are shared between nodes so every node knows what hash changed and downloads the new chunk.
