@@ -35,3 +35,10 @@ It handles joining and removing servers
 * A distance of 1000 miles adds a minimum network delay of 10 ms constrained by speed of light
 * The longest distance between 2 cities in the world is around 12,500 miles
 * San Francisco to Moscow is 6,000 miles
+
+### Distributed Hash Tables
+DHTs characteristically emphasize the following properties:
+* Autonomy and decentralization: the nodes collectively form the system without any central coordination.
+* Fault tolerance: the system should be reliable (in some sense) even with nodes continuously joining, leaving, and failing.
+* Scalability: the system should function efficiently even with thousands or millions of nodes.
+* An overlay network is used where each node knows only about a minimum number of neighbor nodes to perform searches
