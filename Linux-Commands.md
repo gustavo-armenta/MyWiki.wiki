@@ -17,6 +17,12 @@ df -h
 
 # Memory usage
 cat /proc/meminfo
+
+# Kernel version
+cat /proc/version
+
+# OS distribution version
+lsb_release -a
 ```
 
 ### Search file contents
