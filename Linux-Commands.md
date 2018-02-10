@@ -1,0 +1,47 @@
+### Host information
+```
+# Get host name
+hostname
+
+# Get host ip addresses
+hostname -i
+
+# Get DNS servers
+cat /etc/resolv.conf 
+
+# Get current time
+date
+
+# Disk space
+df -h
+
+# Memory usage
+cat /proc/meminfo
+```
+
+### Search file contents
+```
+# return file and line number
+grep -isnIr "expression" *
+
+# return file
+grep -ilsIr "expression" *
+```
+
+### Web Request
+```
+# response body
+curl http://www.google.com
+
+# response headers
+curl -sIX GET http://www.google.com
+
+# submit POST with headers and body
+curl \
+ -H "Accept: application/json" \
+ -H "Content-type: application/json" \
+ -X POST \
+ -d '{"id":100}' \
+ http://www.google.com
+```
+
