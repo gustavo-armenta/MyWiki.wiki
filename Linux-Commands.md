@@ -71,3 +71,21 @@ sudo ls -la /root
 # remove user from sudo group
 sudo usermod -R sudo username
 ```
+
+### Firewall
+```
+# enable firewall
+sudo ufw enable
+
+# list firewall rules
+sudo ufw status verbose
+
+# open port
+sudo ufw allow http
+sudo ufw allow 80/tcp
+sudo ufw allow 6000:6007/tcp
+sudo ufw allow from 15.15.15.0/24 to any port 22
+
+#delete rule
+sudo ufw delete allow http
+```
