@@ -45,3 +45,23 @@ curl \
  http://www.google.com
 ```
 
+### User Management
+```
+# list users
+cut -d: -f1 /etc/passwd
+
+# add user
+sudo useradd username
+sudo passwd username
+
+# list groups
+cut -d: -f1 /etc/group
+
+# add user to sudo group
+sudo usermod -aG sudo username
+su - username
+sudo ls -la /root
+
+# remove user from sudo group
+sudo usermod -R sudo username
+```
