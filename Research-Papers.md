@@ -15,7 +15,31 @@
 * Each master operation acquires a set of locks before it runs. It requests read locks in parent directories and write lock on file. The read lock is enough to protect from parent directory deletion. This locking scheme allows concurrent writes on files under same directory.
 
 ### 2004 MapReduce: Simplified Data Processing on Large Clusters
-* 
+* the runtime system takes care of partitioning the input data, scheduling the program execution across a set of machines, handling machine failures, and managing the remote communication.
+```
+map(string key, string value) {
+  foreach word w in value {
+    EmitIntermediate(w, "1");
+  }
+}
+
+reduce(string key, iterator values) {
+  int result=0;
+  foreach string v in values {
+    result+=ParseInt(v);
+  }
+  Emit(AsString(result));
+}
+``` 
+* MapReduce computation is frequently used to solve problems like count words, distributed, grep, count of url access frequency, reverse web-link graph, count of frequent words in a set of documents, distributed sort.
+* How it works:
+1. The MapReduce library splits the input files into M pieces of 64 MB per piece. It starts many copies of the program in a cluster of machines.
+2. One of the copies is the master and the rest are workers. There are M map tasks and R reduce tasks. The master picks idle workers and assign a task to execute.
+3. A worker who is assigned a map task reads the input piece, parses key/value pairs, and passes the pairs to the user-defined map function. The intermediate key/value pairs are buffered in memory.
+4. Periodically, the buffered pairs are written to local disk into R partitions. The file locations are reported to the master, and the master forwards these locations to reduce workers.
+5. When a reduce worker is notified of the locations, it reads and sort the data by the intermediate keys.
+6. The reduce worker iterates over the sorted data and for each unique key, it passes the key and list of values to the user-defined reduce function. The output of the reduce function is appended to a final output file for this reduce partition.
+7. When all map and reduce tasks are completed, the master wakes up the user program returning the final R output files.  
 
 ### 2006 Bigtable: A Distributed Storage System for Structured Data
 * the map is indexed by row key, column key, and timestamp
