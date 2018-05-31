@@ -1,0 +1,10 @@
+9 releases per calendar year:
+1. First Monday of February
+2. First Monday of March
+3. First Monday of April
+4. First Monday of May
+5. First Monday of June
+6. Monday after July 4
+7. First Monday of August
+8. Monday after September 3
+9. First Monday of October
