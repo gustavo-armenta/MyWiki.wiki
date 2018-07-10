@@ -9,6 +9,11 @@ $cert | Export-PfxCertificate -FilePath $pfxFilePath -Password $securePassword |
 $cert | Export-Certificate -FilePath $cerFilePath | Out-Null
 ```
 
+### Import Certificate in machine running the application
+```powershell
+Import-PfxCertificate -Password $securePassword -FilePath $pfxFilePath cert:\CurrentUser\My
+```
+
 ### Define this function
 ```powershell
 Function Encrypt-Asymmetric {
