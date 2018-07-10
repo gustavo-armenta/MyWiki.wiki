@@ -1,4 +1,4 @@
-Create a self-signed certificate
+### Create a self-signed certificate
 ```powershell
 $subject='myapp-nonprod'
 $pfxFilePath="c:\$subject.pfx"
@@ -9,7 +9,7 @@ $cert | Export-PfxCertificate -FilePath $pfxFilePath -Password $securePassword |
 $cert | Export-Certificate -FilePath $cerFilePath | Out-Null
 ```
 
-Define this function
+### Define this function
 ```powershell
 Function Encrypt-Asymmetric {
     [CmdletBinding()]
@@ -21,16 +21,43 @@ Function Encrypt-Asymmetric {
         $PublicCertFilePath
     )
     # Encrypts a string with a public key
-    $PublicCert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($PublicCertFilePath)
+    $PublicCert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($PublicCertFilePath)    
+    $Rsa = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPublicKey($PublicCert)
     $ByteArray = [System.Text.Encoding]::UTF8.GetBytes($ClearText)
-    $EncryptedByteArray = $PublicCert.PublicKey.Key.Encrypt($ByteArray,$true)
+    $EncryptedByteArray = $Rsa.Encrypt($ByteArray, [System.Security.Cryptography.RSAEncryptionPadding]::Pkcs1)
     $Base64String = [Convert]::ToBase64String($EncryptedByteArray)
  
     Return $Base64String
 }
 ```
 
-Encrypt a value
+### Encrypt a value
 ```powershell
 Encrypt-Asymmetric -ClearText "CLEAR TEXT DATA" -PublicCertFilePath $cerFilePath
+```
+
+###  Decrypt a value
+```csharp
+        static string Decrypt(string cipherText)
+        {
+            X509Certificate2 certificate = null;
+            using (var store = new X509Store(StoreName.My, StoreLocation.LocalMachine))
+            {
+                store.Open(OpenFlags.ReadOnly);
+                foreach (var cert in store.Certificates)
+                {
+                    if (string.Equals("CN=myapp-nonprod", cert.Subject))
+                    {
+                        certificate = cert;
+                        break;
+                    }
+                }
+            }
+
+            var cipherBytes = Convert.FromBase64String(cipherText);
+            var rsa = certificate.GetRSAPrivateKey();
+            var clearBytes = rsa.Decrypt(cipherBytes, RSAEncryptionPadding.Pkcs1);
+            var clearText = Encoding.UTF8.GetString(clearBytes);
+            return clearText;
+        }
 ```
