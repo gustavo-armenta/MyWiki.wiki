@@ -4,7 +4,7 @@ $subject='myapp-nonprod'
 $pfxFilePath="c:\$subject.pfx"
 $cerFilePath="c:\$subject.cer"
 $securePassword = ConvertTo-SecureString -String "p@ssw0rd123" -Force -AsPlainText
-$cert=New-SelfSignedCertificate -CertStoreLocation Cert:\LocalMachine\My -Type DocumentEncryptionCert -KeyUsage DataEncipherment -Subject $subject -Provider 'Microsoft Enhanced Cryptographic Provider v1.0' -NotAfter (Get-Date).AddYears(30)
+$cert=New-SelfSignedCertificate -CertStoreLocation Cert:\CurrentUser\My -Type DocumentEncryptionCert -KeyUsage DataEncipherment -Subject $subject -Provider 'Microsoft Enhanced Cryptographic Provider v1.0' -NotAfter (Get-Date).AddYears(30)
 $cert | Export-PfxCertificate -FilePath $pfxFilePath -Password $securePassword | Out-Null
 $cert | Export-Certificate -FilePath $cerFilePath | Out-Null
 ```
@@ -41,7 +41,7 @@ Encrypt-Asymmetric -ClearText "CLEAR TEXT DATA" -PublicCertFilePath $cerFilePath
         static string Decrypt(string cipherText)
         {
             X509Certificate2 certificate = null;
-            using (var store = new X509Store(StoreName.My, StoreLocation.LocalMachine))
+            using (var store = new X509Store(StoreName.My, StoreLocation.CurrentUser))
             {
                 store.Open(OpenFlags.ReadOnly);
                 foreach (var cert in store.Certificates)
