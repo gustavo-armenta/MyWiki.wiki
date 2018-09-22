@@ -1,4 +1,5 @@
-9 releases per calendar year:
+## about releases
+9 releases per calendar year should be enough
 1. First Monday of February
 2. First Monday of March
 3. First Monday of April
@@ -8,3 +9,24 @@
 7. First Monday of August
 8. Monday after September 3
 9. First Monday of October
+
+## about database schema
+* do not create a new schema every release
+* do not delete a column
+* do not rename a column
+* do not change type of a column
+* when a column is not needed anymore, annotate it with obsolete, describe reason and timestamp it
+* delete obsolete objects after 3 years
+* do not change primary key
+
+## about environments
+* **Continuous Integration**. Developers and CI pipeline should share databases and resources. This way, every bad decision at development time will break CI and you will correct it very quick.
+* **Testing**. It can perform read-only actions to production environments. Consider to have a script to initialize data in all tables and/or copy daily a small set of data from production (1-2 approved customers).
+* **Staging**. It should use same resources as production, your pre-release binaries are the only difference with production. Do not share this environment with other teams.
+* **Production**. Deploy to a small datacenter, monitor, and slowly deploy to rest of production. It is ok if it takes 1-3 days to complete.
+
+## about code reviews
+* pair a junior and a senior dev to do face to face code reviews. They should review design and coding guidelines before creating the initial Pull Request.
+* a complex pull request should be approved by 2 senior devs.
+* only trusted senior devs should have permissions to merge code.
+* it should not take more than 3 iterations to merge the code.
