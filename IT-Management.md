@@ -9,6 +9,7 @@
 7. First Monday of August
 8. Monday after September 3
 9. First Monday of October
+* if the deployment fails and it is rollback, you can try again the next week. If it fails again then you have to wait for the next month release (and probably provide a good explanation for the bad quality).
 
 ## about database schema
 * do not create a new schema every release
@@ -17,7 +18,7 @@
 * do not change type of a column
 * when a column is not needed anymore, annotate it with obsolete, describe reason and timestamp it
 * delete obsolete objects after 3 years
-* do not change primary key
+* do not change primary key of a table
 
 ## about environments
 * **Continuous Integration**. Developers and CI pipeline should share databases and resources. This way, every bad decision at development time will break CI and you will correct it very quick.
