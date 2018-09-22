@@ -22,7 +22,7 @@
 
 ## about environments
 * **Continuous Integration**. Developers and CI pipeline should share databases and resources. This way, every bad decision at development time will break CI and you will correct it very quick.
-* **Testing**. It can perform read-only actions to production environments. Consider to have a script to initialize data in all tables and/or copy daily a small set of data from production (1-2 approved customers).
+* **Testing**. It can perform read-only actions to production environments. Consider to have a script to initialize data in all tables and/or copy daily a small set of data from production (1-2 approved customers). The servers should be identical to production related to CPU cores, memory, and disk; the only difference should be the number of server instances.
 * **Staging**. It should use same resources as production, your pre-release binaries are the only difference with production. Do not share this environment with other teams.
 * **Production**. Deploy to a small datacenter, monitor, and slowly deploy to rest of production. It is ok if it takes 1-3 days to complete.
 
