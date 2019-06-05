@@ -17,7 +17,7 @@ Although each Pod has a unique IP address, those IPs are not exposed outside the
 -   _LoadBalancer_  - Creates an external load balancer in the current cloud (if supported) and assigns a fixed, external IP to the Service. Superset of NodePort.
 -   _ExternalName_  - Exposes the Service using an arbitrary name (specified by  `externalName`  in the spec) by returning a CNAME record with the name. No proxy is used. This type requires v1.7 or higher of  `kube-dns`.
 
-When a secret being already consumed in a volume is updated, projected keys are eventually updated as well. Kubelet is checking whether the mounted secret is fresh on every periodic sync. However, it is using its local cache for getting the current value of the Secret.
+ConfigMaps are useful for storing and sharing non-sensitive, unencrypted configuration information. To use sensitive information in your clusters, you must use Secrets. When a secret being already consumed in a volume is updated, projected keys are eventually updated as well. Kubelet is checking whether the mounted secret is fresh on every periodic sync. However, it is using its local cache for getting the current value of the Secret.
 
 ## Cluster
 ```
@@ -266,6 +266,34 @@ curl: (7) Failed to connect to 172.17.0.138 port 31357: Connection refused
 $ kubectl exec -ti $POD_NAME curl localhost:8080
 Hello Kubernetes bootcamp! | Running on: kubernetes-bootcamp-6bf84cb898-2c89d | v=1
 ```
+## ConfigMap
+To create a ConfigMap from one or more files, use `--from-file`. You specify files in any plaintext format, such as `.properties`, `.txt`, or `.env`, as long as the files contain key-value pairs.
+```
+kubectl create configmap [NAME] --from-file [/PATH/TO/FILE.PROPERTIES] --from-file [/PATH/TO/FILE2.PROPERTIES]
+
+kubectl create configmap [NAME] --from-file [/PATH/TO/DIRECTORY]
+```
+Use the ConfigMap as a mounted volume
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dapi-test-pod
+spec:
+  containers:
+    - name: test-container
+      image: k8s.gcr.io/busybox
+      command: [ "/bin/sh", "-c", "ls /etc/config/" ]
+      volumeMounts:
+      - name: config-volume
+        mountPath: /etc/config
+  volumes:
+    - name: config-volume
+      configMap:
+        name: config-map-name
+  restartPolicy: Never
+```
+
 ##  Secrets
 ```
 $ kubectl get secrets
