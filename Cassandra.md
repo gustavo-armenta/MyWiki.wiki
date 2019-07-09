@@ -43,4 +43,10 @@
 * Lightweight Transactions
 * Batch Operations are useful to insert the same row in multiple tables like products_by_name and products_by_category.
 
+### About collections
+* LIST can contain duplicates
+* SET has unique values returned sorted ascending
+* MAP has key-value pairs returned sorted ascending
+* FROZEN<collection> treats the collection as a blob so a change to the collection needs to include all the elements every time.
+
 
