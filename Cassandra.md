@@ -10,6 +10,7 @@
 
 ### Recommended Limits
 * A cluster should have under 200 tables and you might see errors above 500 tables
+* A node can handle 6,000 transactions/second/core and up to 4 TB of data
 * A table partition should have under 100,000 rows
 * A table partition disk size should be under 100 MB
 * A single column value is limited to 2 GB (1 MB is recommended)
