@@ -20,7 +20,10 @@
 * Choose a compaction strategy: SizeTieredCompactionStrategy, LeveledCompactionStrategy, TimeWindowCompactionStrategy
 * Define a primary key including a partition key
 * Define the ordering of primary keys WITH CLUSTERING ORDER BY (key1 DESC, key2 ASC)
-*
+* UDT is User Defined Type.
+* UDF is User Defined Function. It can be written on Java or Javascript.
+* UDA is User Defined Aggregate.
+* A table using counters can only have the Primary Key columns and the counter column.
 
 ### Designing a materialized view
 * 
