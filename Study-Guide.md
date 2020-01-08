@@ -15,4 +15,8 @@ Microsoft Design Patterns
 * https://docs.microsoft.com/en-us/azure/architecture/patterns/
 
 The Pragmatic Programmer: your journey to mastery, 20th Anniversary Edition (2nd Edition)
-by David Thomas and Andrew Hunt 
+by David Thomas and Andrew Hunt
+
+YouTube Channels
+* [Tushar Roy - Coding Made Simple](https://www.youtube.com/channel/UCZLJf_R2sWyUtXSKiKlyvAw)
+* [WilliamFiset](https://www.youtube.com/channel/UCD8yeTczadqdARzQUp29PJw)
