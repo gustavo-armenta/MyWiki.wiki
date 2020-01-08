@@ -5,7 +5,7 @@ Algorithms, 4th Edition by Robert Sedgewick and Kevin Wayne
 
 Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems by Martin Kleppmann 
 
-Elements of Programming Interviews in Java: The Insiders' Guide 2nd Edition
+Elements of Programming Interviews in Java: The Insiders' Guide 2nd Edition by Adnan Aziz, Tsung-Hsien Lee, Amit Prakash
 
 Leetcode
 * https://leetcode.com/problems/insert-interval/
