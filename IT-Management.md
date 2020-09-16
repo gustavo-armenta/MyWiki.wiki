@@ -31,3 +31,11 @@
 * a complex pull request should be approved by 2 senior devs.
 * only trusted senior devs should have permissions to merge code.
 * it should not take more than 3 iterations to merge the code.
+
+## about variable names
+* item
+* items (list, map, etc)
+* itemsCount
+* itemsKeys
+* date
+* dateMax
