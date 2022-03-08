@@ -45,7 +45,7 @@
 ## about services architecture
 * One Core Team owning authentication, storage, messaging
 * One repo, build, test, release plan per L3 Management (Engineering, Product)
-* L3 Services should depend on production version of Core libraries and services, no dogfood of Core.
-* Any private api interaction with other L3 should be through Core storage and messaging.
+* L3 Services should depend on production version of Core libraries and services, no dog-food of Core
+* L3 can call private api of other L3 through Core storage and messaging
 * L3 can call public api of other L3
-* L3 can have its own private storage, not shared with other L3
+* L3 can have its private storage, not shared with other L3
