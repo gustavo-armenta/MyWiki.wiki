@@ -43,7 +43,7 @@
 * it should not take more than 3 iterations in 5 days to merge the code.
 
 ## about services architecture
-* One repo, build, test, release plan per L3 Management (Engineering, Product)
 * One Core Team owning authentication, storage, messaging
+* One repo, build, test, release plan per L3 Management (Engineering, Product)
 * L3 Services should depend on production version of Core libraries and services, no dogfood of Core. Any interaction with other L3 should be through Core storage and messaging.
 * L3 can have its own private storage, not shared with other L3
