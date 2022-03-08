@@ -47,5 +47,3 @@
 * One Core Team owning authentication, storage, messaging
 * L3 Services should depend on production version of Core libraries and services, no dogfood of Core. Any interaction with other L3 should be through Core storage and messaging.
 * L3 can have its own private storage, not shared with other L3
-* High number of pre-commit tests (unit tests, api)
-* Post-commit parallel tests complete in less than 45 minutes. Running every hour if there are new commits.
