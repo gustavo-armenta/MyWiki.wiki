@@ -34,7 +34,7 @@
 ## about testing
 * unit tests are in-memory, pre-commit, and complete in less than 5 minutes.
 * api tests make remote calls, pre-commit, and complete in less than 15 minutes.
-* ui tests, post-commit, parallel testing, complete in less than 60 minutes.
+* ui tests, post-commit, parallel testing, complete in less than 45 minutes, run every hour if there are new commits.
 
 ## about code reviews
 * a junior dev and a senior dev should pair programming or pair code review until the quality of merge requests is consistently good.
@@ -42,3 +42,10 @@
 * only trusted senior devs should have permissions to merge code.
 * it should not take more than 3 iterations in 5 days to merge the code.
 
+## about services architecture
+* One repo, build, test, release plan per L3 Management (Engineering, Product)
+* One Core Team owning authentication, storage, messaging
+* L3 Services should depend on production version of Core libraries and services, no dogfood of Core. Any interaction with other L3 should be through Core storage and messaging.
+* L3 can have its own private storage, not shared with other L3
+* High number of pre-commit tests (unit tests, api)
+* Post-commit parallel tests complete in less than 45 minutes. Running every hour if there are new commits.
