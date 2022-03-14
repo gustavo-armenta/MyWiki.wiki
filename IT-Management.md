@@ -18,11 +18,31 @@
 * obsolete a column by inserting (timestamp, table, column, user, reason) in a table
 * delete obsolete columns older than 3 years
 
-## about environments
-* **Continuous Integration**. Developers and CI pipeline should share databases and external resources. When devs test new code in their laptop, any required change in resources will force to create a script and run it in the CI environment.
-* **Testing**. It can perform read-only actions to production environments. Consider to have a script to initialize data in all tables and/or copy daily a small set of data from production (1-2 approved customers). The servers should be identical to production related to CPU cores, memory, and disk; the only difference should be the number of server instances.
-* **Staging**. It should use same resources as production, your pre-release binaries are the only difference with production. Do not share this environment with other teams.
-* **Production**. Deploy to a small datacenter, monitor, and slowly deploy to rest of production. It is ok if it takes 1-3 days to complete.
+## about services architecture
+* One Core Team owning libraries and services for security, storage, messaging, metrics, telemetry
+* One code repository, build, test, release plan per L3 Management (VP Engineering and Product)
+* Services should depend on production version of Core libraries and services, no dog-food, and no integration of code between repositories
+* Services communicate with external services using Core libraries and services, or calling public api of external services
+* Services can share a private storage, not shared with other external services
+
+## about non-production environment
+* There is one large stable non-production environment shared between all software engineers in the company
+* Developers write and run local 1-3 services in their laptop attached to non-production
+* Pre-commit pipelines creates an environment attached to non-production, deploy a subset of services, run tests, terminate environment
+* Post-commit pipelines deploy a subset of services in pipeline environments attached to non-production
+
+## about testing
+* unit tests are in-memory, pre-commit, and complete in less than 5 minutes
+* api tests make remote calls, pre-commit, and complete in less than 15 minutes
+* headless ui tests, pre-commit, and complete in less than 15 minutes
+* ui tests, post-commit, parallel testing, complete in less than 45 minutes, run every hour if there are new commits
+* manual tests, post-commit, unwanted technical debt
+
+## about code reviews
+* a junior dev and a senior dev should pair programming or pair code review until the quality of merge requests is consistently good.
+* a complex merge request should be approved by 2 senior devs.
+* only trusted senior devs should have permissions to merge code.
+* it should not take more than 3 iterations in 5 days to merge the code.
 
 ## about variable names
 * item
@@ -30,22 +50,3 @@
 * itemsCount
 * itemsKeys
 * itemsMax
-
-## about testing
-* unit tests are in-memory, pre-commit, and complete in less than 5 minutes.
-* api tests make remote calls, pre-commit, and complete in less than 15 minutes.
-* ui tests, post-commit, parallel testing, complete in less than 45 minutes, run every hour if there are new commits.
-
-## about code reviews
-* a junior dev and a senior dev should pair programming or pair code review until the quality of merge requests is consistently good.
-* a complex pull request should be approved by 2 senior devs.
-* only trusted senior devs should have permissions to merge code.
-* it should not take more than 3 iterations in 5 days to merge the code.
-
-## about services architecture
-* One Core Team owning authentication, storage, messaging
-* One repo, build, test, release plan per L3 Management (Engineering, Product)
-* L3 Services should depend on production version of Core libraries and services, no dog-food of Core
-* L3 can call private api of other L3 through Core storage and messaging
-* L3 can call public api of other L3
-* L3 can have its private storage, not shared with other L3
