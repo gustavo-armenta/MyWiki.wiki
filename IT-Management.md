@@ -15,8 +15,12 @@
 * do not create a new schema every release
 * do not delete, rename, or change type of a column
 * do not change primary key of a table
-* obsolete a column by inserting (timestamp, table, column, user, reason) in a table
-* delete obsolete columns with timestamp older than 2 years
+* obsolete a column by inserting (timestamp, user, table, column, reason) in a table. Delete obsolete columns with timestamp older than n years
+* every row must have columns (id, timestamp, tombstone, user, request_id)
+* On insert row, receiving same request_id should check if row data is identical then noop, otherwise fail
+* On update row, submit as "update table set timestamp=new where id=x and timestamp=original". Check if updated rows greater than 0 then success else fail
+* On delete row, submit as "update table set timestamp=new, tombstone=true where id=x and timestamp=original". Delete tombstone rows older than n years
+* On success insert, update, delete. Append row to history table
 
 ## feature flags
 * a feature flag has name, creation_timestamp, state (boolean), state_timestamp
