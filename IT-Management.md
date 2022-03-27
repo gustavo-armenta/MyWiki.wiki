@@ -20,7 +20,7 @@
 * On insert row, receiving same request_id should check if row data is identical then noop, otherwise fail
 * On update row, submit as "update table set timestamp=new where id=x and timestamp=original". Check if updated rows greater than 0 then success else fail
 * On delete row, submit as "update table set timestamp=new, tombstone=true where id=x and timestamp=original". Delete tombstone rows older than n years
-* On success insert, update, delete. Append row to history table
+* On success insert, update, delete. Send event to a topic. Subscribers can append row to a history database, trigger a denormalizer, etc. 
 
 ## feature flags
 * a feature flag has name, creation_timestamp, state (boolean), state_timestamp
